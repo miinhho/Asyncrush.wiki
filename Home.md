@@ -1,6 +1,6 @@
-Welcome to the stream-emitter wiki!  
+Welcome to the Asyncrush wiki!  
 
-stream-emitter is a lightweight, flexible TypeScript library for **streaming and processing asynchronous events** with ease.  
+Asyncrush is a lightweight, flexible TypeScript library for **streaming and processing asynchronous events** with ease.  
 
 **Inspired from RxJS**  
 This is UNDER DEVELOPENT  
