@@ -1,14 +1,14 @@
 ### Make a stream
 
-To create a stream, create new `EmitStream`  
+To create a stream, create new `RushStream`  
 
-`EmitStream` requires callback function that returns clear function  
+`RushStream` requires callback function that returns clear function  
 called when stream is completed  
 
 You can get or generate data with observer in callback  
 
 ```typescript
-const stream = new EmitStream<number>((observer) => {
+const stream = new RushStream<number>((observer) => {
   let i = 0;
   const id = setInterval(() => observer.next(i++), 100);
   return () => clearInterval(id);
