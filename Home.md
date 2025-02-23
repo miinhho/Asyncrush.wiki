@@ -1,4 +1,4 @@
-## Welcome to the stream-emitter wiki!  
+Welcome to the stream-emitter wiki!  
 
 stream-emitter is a lightweight, flexible TypeScript library for **streaming and processing asynchronous events** with ease.  
 
