@@ -3,18 +3,18 @@
 To make middleware, just simple function is needed!  
 
 ```typescript
-const mw: EmitMiddleware = (v: number) => v + 1;
+const mw: RushMiddleware = (v: number) => v + 1;
 ```
 
-`EmitMiddleware` type declaration is not required,  
-But I **recommend declaring `EmitMiddleware`**  
+`RushMiddleware` type declaration is not required,  
+But I **recommend declaring `RushMiddleware`**  
 to clearly distinguish this function is for middleware  
 
 <br>
 
 ### Register middleware to stream
 
-To register middleware, use `use` method in `EmitStream`  
+To register middleware, use `use` method in `RushStream`  
 
 ```typescript
 stream.use(
