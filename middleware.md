@@ -1,20 +1,19 @@
-## Make a middleware
+## Creating Middleware
 
-To make middleware, you need just simple function!  
+To create a middleware, simply define a function!
 
 ```typescript
 const myMiddleware: RushMiddleware = (v: number) => v + 1;
 ```
 
-`RushMiddleware` type declaration is not required,  
-But I **recommend declaring type by `RushMiddleware`**  
-to clearly mark this function is for middleware  
+Although the `RushMiddleware` type declaration is not required,  
+It is recommended to declare the type as `RushMiddleware` to clearly indicate that the function is intended for middleware use.  
 
 <br>
 
-## Register middleware to stream
+## Registering Middleware
 
-To register middleware, use `use` method in `RushStream`  
+To register a middleware, use the `use` method in `RushStream`  
 
 ```typescript
 stream.use(
@@ -23,26 +22,28 @@ stream.use(
 );
 ```
 
-Middlewares execute top to bottom  
-Data finally handled by in `listen` on stream  
+Middlewares execute in a **top-to-bottom** order.  
+The data is eventually handled in the listen method of the stream.  
 
 > [!Caution]
-> **`use` method must be in front of `listen` method!**
+> The `use` method must be called **before** the `listen` method!
 
 <br>
 
-> [!Important]
-> **Asyncrush not support multiple use**
-> If you want different middleware stream, just create another stream!
->
-> (I created a feature that could use multiple uses, but it resulted in a serious decrease in performance)
+## Middleware Limitations
+
+Asyncrush does not support multiple use calls for the same stream. If you need different middleware pipelines, simply create a new stream.  
+
+_(A feature allowing multiple use calls was implemented, but it caused a significant performance degradation.)_  
 
 <br>
 
-## Error handling from `use`
+## Error handling in Middleware
 
-You can register error handler to `use` method  
-And control whether when error occured, stream should end  
+Middleware is simply a function, so you can handle errors directly within each middleware.  
+
+However, you can also register a global error handler using the `use` method to control the behavior when an error occurs.  
+This allows you to specify whether the stream should terminate when an error is encountered.  
 
 ```typescript
 stream.use(
@@ -54,13 +55,15 @@ stream.use(
 )
 ```
 
-You should put middlewares in array to use options in `use` method  
 
-**Error handling Options**
-- errorHandler
-  - called when error occured in middleware stream
-  - `(err) => void`
-- continueOnError (default: true)
-  - if it is true, error handler in `listen` called
-  - if it is false, error handler in `listen` is not called
+### Error handling Options
+
+To use options in the use method, you should pass the middlewares inside an array.  
+
+- `errorHandler`
+  - A function called when an error occurs in the middleware stream.  
+  - `(err) => void`  
+- `continueOnError` (default: `true`)
+  - if `true`, the error handler in `listen`will be triggered.  
+  - if `false`, the error handler in `listen` will not be triggered.  
 
