@@ -1,6 +1,6 @@
 ## Debounce
 
-To debounce the stream, use `debounce` method  
+To debounce the stream, use the `debounce` method in `RushStream`.  
 
 ```typescript
 const stream = new RushStream<number>(
@@ -20,8 +20,8 @@ stream.debounce(100).listen({
 });
 ```
 
-This example debounces the stream by 100 ms  
-`debounce` method can be used anywhere in stream, front of `listen`, or back of `listen`....  
+This example debounces the stream for 100 ms.    
+The `debounce` method can be used any point in the stream.  
 
 <br>
 
@@ -47,5 +47,5 @@ stream.throttle(100).listen({
 });
 ```
 
-This example throttles the stream by 100 ms  
-`throttle` method can be used anywhere in stream, like `debounce`!
+This example throttles the stream for 100 ms.    
+The `throttle` method can be used any point in the stream.  
