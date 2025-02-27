@@ -3,10 +3,10 @@
 </h2>
 <ul>
   <li><a href="https://github.com/miinhho/stream-emitter/wiki/stream">
-      stream
+      Stream
   </a></li>
   <li><a href="https://github.com/miinhho/stream-emitter/wiki/middleware">
-      middleware
+      Middleware
   </a></li>
 </ul>
 <h2>
@@ -14,12 +14,12 @@
 </h2>
 <ul>
   <li><a href="https://github.com/miinhho/stream-emitter/wiki/retry">
-      retry
+      Retry
   </a></li>
-  <li><a href="https://github.com/miinhho/stream-emitter/wiki/control">
-      stream control
+  <li><a href="https://github.com/miinhho/stream-emitter/wiki/Debounce-&-throttle">
+      Debounce & throttle
   </a></li>
   <li><a href="https://github.com/miinhho/stream-emitter/wiki/buffer">
-      buffer
+      Buffer
   </a></li>
 </ul>
