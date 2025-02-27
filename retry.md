@@ -1,6 +1,6 @@
 ## Retrying
 
-To use retry feature, just write options!
+To use the retry feature, simply provide the options!
 
 ```typescript 
 stream.use(
@@ -11,17 +11,17 @@ stream.use(
 ```
 
 **Retry Options**
-- `retries`
-  - set the retry count
-- `retryDelay`
-  - set the retry delay
-  - if `jitter` is bigger then 0, `retryDelay` option become base delay effected by `jitter`
-- `maxRetryDelay`
-  - set the max retry delay
-  - required when `jitter` is bigger then 0
+- `retries`  
+  - Sets the number of retry attempts.  
+- `retryDelay`  
+  - Sets the delay between retries.  
+  - If `jitter` is greater than 0, the `retryDelay` becomes the base delay, and it will be affected by the `jitter`.  
+- `maxRetryDelay`  
+  - Sets the maximum retry delay.  
+  - This is required when `jitter` is greater than 0.  
 - `jitter`
-  - set the jitter which make random delay
-  - If random delay is bigger then `maxRetryDelay`, delay value will be `maxRetryDelay`
+  - Sets the `jitter`, which introduces random delay.  
+  - If the random delay exceeds the `maxRetryDelay`, the delay will be capped at `maxRetryDelay`.  
 
 >[!Tip]
 > **Jitter formula**  
