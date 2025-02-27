@@ -26,7 +26,12 @@ stream.use(
 Middlewares execute top to bottom  
 Data finally handled by in `listen` on stream  
 
-> [!Warning]
+> [!Caution]
+> **`use` method must be in front of `listen` method!**
+
+<br>
+
+> [!Important]
 > **Asyncrush not support multiple use**
 > If you want different middleware stream, just create another stream!
 >
