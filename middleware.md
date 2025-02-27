@@ -1,18 +1,18 @@
-### Make a middleware
+## Make a middleware
 
-To make middleware, just simple function is needed!  
+To make middleware, you need just simple function!  
 
 ```typescript
-const mw: RushMiddleware = (v: number) => v + 1;
+const myMiddleware: RushMiddleware = (v: number) => v + 1;
 ```
 
 `RushMiddleware` type declaration is not required,  
-But I **recommend declaring `RushMiddleware`**  
-to clearly distinguish this function is for middleware  
+But I **recommend declaring type by `RushMiddleware`**  
+to clearly mark this function is for middleware  
 
 <br>
 
-### Register middleware to stream
+## Register middleware to stream
 
 To register middleware, use `use` method in `RushStream`  
 
@@ -24,11 +24,17 @@ stream.use(
 ```
 
 Middlewares execute top to bottom  
-Data finally handled by stream listener  
+Data finally handled by in `listen` on stream  
+
+> [!Warning]
+> **Asyncrush not support multiple use**
+> If you want different middleware stream, just create another stream!
+>
+> (I created a feature that could use multiple uses, but it resulted in a serious decrease in performance)
 
 <br>
 
-### Error handling from `use`
+## Error handling from `use`
 
 You can register error handler to `use` method  
 And control whether when error occured, stream should end  
@@ -47,9 +53,9 @@ You should put middlewares in array to use options in `use` method
 
 **Error handling Options**
 - errorHandler
-  - called when error occured
+  - called when error occured in middleware stream
   - `(err) => void`
 - continueOnError (default: true)
-  - if it is true, stream is destroyed
-  - if it is false, stream is not destoryed
+  - if it is true, error handler in `listen` called
+  - if it is false, error handler in `listen` is not called
 
