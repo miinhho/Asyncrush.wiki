@@ -2,10 +2,10 @@
   Usage
 </h2>
 <ul>
-  <li><a href="https://github.com/miinhho/stream-emitter/wiki/stream">
+  <li><a href="https://github.com/miinhho/stream-emitter/wiki/Stream">
       Stream
   </a></li>
-  <li><a href="https://github.com/miinhho/stream-emitter/wiki/middleware">
+  <li><a href="https://github.com/miinhho/stream-emitter/wiki/Middleware">
       Middleware
   </a></li>
 </ul>
@@ -13,13 +13,13 @@
   Advanced
 </h2>
 <ul>
-  <li><a href="https://github.com/miinhho/stream-emitter/wiki/retry">
+  <li><a href="https://github.com/miinhho/stream-emitter/wiki/Retry">
       Retry
   </a></li>
   <li><a href="https://github.com/miinhho/stream-emitter/wiki/Debounce-&-throttle">
       Debounce & throttle
   </a></li>
-  <li><a href="https://github.com/miinhho/stream-emitter/wiki/buffer">
+  <li><a href="https://github.com/miinhho/stream-emitter/wiki/Buffer">
       Buffer
   </a></li>
 </ul>
