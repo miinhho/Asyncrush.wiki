@@ -2,10 +2,10 @@
 
 To create a stream, create new `RushStream`  
 
-`RushStream` requires callback function that returns clear function  
-called when stream is completed  
+`RushStream` requires a callback function that returns clear function  
+which is called when stream is completed  
 
-You can get or generate data with observer in callback  
+You can retrieve or generate data using the observer within the callback  
 
 ```typescript
 const stream = new RushStream<number>((observer) => {
@@ -33,14 +33,14 @@ stream.listen({
 ```
 
 **`listen` method parameter**
-- `next` (optional)
-  - function that called when data gets out of stream
+- `next` _(optional)_
+  - A function that is called when data is emitted from the stream
   - `(value) => void`
-- `error` (optional)
-  - function that called when error occured from stream
+- `error` _(optional)_
+  - A function that is called when an error occurs in the stream
   - `(error) => void`
-- `complete` (optional)
-  - function that called when stream completed
+- `complete` _(optional)_
+  - A function that is called when the stream is completed
   - `() => void`
 
 <br>
@@ -55,9 +55,9 @@ stream.unlisten();
 
 **`unlisten` method option**
 - 'destroy'
-  - destroy observers, clear all handlers, observers, buffer, options in stream
-- 'complete' (default)
-  - complete observers in stream
+  - Destroys the observers, clears all handlers, buffers, and options in the stream
+- 'complete' _(default)_
+  - Completes the observers in the stream
 
 
 <br>
@@ -70,8 +70,8 @@ To pause the stream, use `pause` method
 stream.pause();
 ```
 
-It pause **event handler**. not the data flow  
-Stream uses buffer by default. so data is stored in buffer although stream is paused  
+It pauses the **event handler**. not the data flow  
+If the stream uses a buffer, data is stored in the buffer even when the stream is paused  
 
 <br>
 
@@ -81,7 +81,7 @@ To resume the stream, use `resume` method
 stream.resume();
 ```
 
-It resume **event handler**. not the data flow  
-If data was stored in buffer, it handled when stream resumed  
+It resume the **event handler**. not the data flow  
+If data was stored in the buffer, it will be handled when the stream resumes  
 
 
