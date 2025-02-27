@@ -1,6 +1,6 @@
 ## Buffer
 
-To use buffer, use `maxBufferSize` option in `RushStream`  
+To use a buffer, use the `maxBufferSize` option in `RushStream`.    
 
 ```typescript
 const stream = new RushStream<number>(
@@ -12,7 +12,7 @@ const stream = new RushStream<number>(
 );
 ```
 
-If `maxBufferSize` is set, stream will store values in buffer if it paused  
-If it is difficult to choose the buffer size, I recommend 1000  
+If `maxBufferSize` is set, the stream will store values in the buffer when paused.  
+If you're unsure about the buffer size, a value of 1000 is recommended.  
 
-When buffer size exceeds `maxBufferSize`, oldest value will be removed and new value will be stored  
+When the buffer exceeds the `maxBufferSize`, the oldest value will be removed to make room for the new value.  
