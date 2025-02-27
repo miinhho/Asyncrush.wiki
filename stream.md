@@ -1,4 +1,4 @@
-### Make a stream
+## Make a stream
 
 To create a stream, create new `RushStream`  
 
@@ -10,20 +10,23 @@ You can get or generate data with observer in callback
 ```typescript
 const stream = new RushStream<number>((observer) => {
   let i = 0;
-  const id = setInterval(() => observer.next(i++), 100);
+  const id = setInterval(
+    () => observer.next(i++), 100
+  );
+
   return () => clearInterval(id);
 });
 ```
 
 <br>
 
-### Subscribe stream
+## Subscribe stream
 
 To subscribe a stream, use `listen` method  
 
 ```typescript
 stream.listen({
-  next: (v: any) => console.log(v),
+  next: (v) => console.log(v),
   error: (e) => console.error(e),
   complete: () => console.log('Completed!),
 });
@@ -42,7 +45,7 @@ stream.listen({
 
 <br>
 
-### Unsubscribe stream
+## Unsubscribe stream
 
 To unsubscribe stream, use `unlisten` method  
 
@@ -52,15 +55,14 @@ stream.unlisten();
 
 **`unlisten` method option**
 - 'destroy'
-  - clear all handlers in stream
+  - destroy observers, clear all handlers, observers, buffer, options in stream
 - 'complete' (default)
-  - clear all handlers & emit complete event in stream
+  - complete observers in stream
 
-**`unlisten` method clear all handlers!**
 
 <br>
 
-### Pause & resume the stream
+## Pause & resume the stream
 
 To pause the stream, use `pause` method  
 
@@ -82,6 +84,4 @@ stream.resume();
 It resume **event handler**. not the data flow  
 If data was stored in buffer, it handled when stream resumed  
 
-Currently, buffer being handled with no delay  
-I planned to add delay option  
 
