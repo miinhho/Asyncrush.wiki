@@ -1,11 +1,11 @@
 ## Make a stream
 
-To create a stream, create new `RushStream`  
+To create a stream, create new `RushStream`.  
 
-`RushStream` requires a callback function that returns clear function  
-which is called when stream is completed  
+`RushStream` requires a callback function that returns clear function.  
+which is called when stream is completed.  
 
-You can retrieve or generate data using the observer within the callback  
+You can retrieve or generate data using the observer within the callback.  
 
 ```typescript
 const stream = new RushStream<number>((observer) => {
@@ -22,7 +22,7 @@ const stream = new RushStream<number>((observer) => {
 
 ## Subscribe stream
 
-To subscribe a stream, use `listen` method  
+To subscribe a stream, use `listen` method in `RushStream`.  
 
 ```typescript
 stream.listen({
@@ -34,29 +34,29 @@ stream.listen({
 
 **`listen` method parameter**
 - `next` _(optional)_
-  - A function that is called when data is emitted from the stream
+  - A function that is called when data is emitted from the stream.  
   - `(value) => void`
 - `error` _(optional)_
-  - A function that is called when an error occurs in the stream
+  - A function that is called when an error occurs in the stream.  
   - `(error) => void`
 - `complete` _(optional)_
-  - A function that is called when the stream is completed
+  - A function that is called when the stream is completed.  
   - `() => void`
 
 <br>
 
 ## Unsubscribe stream
 
-To unsubscribe stream, use `unlisten` method  
+To unsubscribe the stream, use the `unlisten` method in `RushStream`.  
 
 ```typescript
 stream.unlisten();
 ```
 
 **`unlisten` method option**
-- 'destroy'
+- `destroy`
   - Destroys the observers, clears all handlers, buffers, and options in the stream
-- 'complete' _(default)_
+- `complete` _(default)_
   - Completes the observers in the stream
 
 
@@ -64,24 +64,24 @@ stream.unlisten();
 
 ## Pause & resume the stream
 
-To pause the stream, use `pause` method  
+To pause the stream, use `pause` method in `RushStream`.  
 
 ```typescript
 stream.pause();
 ```
 
-It pauses the **event handler**. not the data flow  
-If the stream uses a buffer, data is stored in the buffer even when the stream is paused  
+It pauses the **event handler**. not the data flow.  
+If the stream uses a buffer, data is stored in the buffer even when the stream is paused.  
 
 <br>
 
-To resume the stream, use `resume` method  
+To resume the stream, use `resume` method in `RushStream`.  
 
 ```typescript
 stream.resume();
 ```
 
-It resume the **event handler**. not the data flow  
-If data was stored in the buffer, it will be handled when the stream resumes  
+It resume the **event handler**. not the data flow.  
+If data was stored in the buffer, it will be handled when the stream resumes.  
 
 
