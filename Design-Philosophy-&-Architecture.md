@@ -16,5 +16,5 @@ Built-in error handling, retry logic, and continuation options make it suitable 
 <br>
 
 ## Architecture
-[About Middleware Stream Architecture](https://dev.to/miinhho/middleware-stream-architecture-with-asyncrush-4hja)
+[About Middleware Stream Architecture](https://dev.to/miinhho/middleware-stream-architecture-with-asyncrush-4hja)  
 [Difference of Middleware Stream & Traditional Stream ](https://dev.to/miinhho/middleware-stream-architecture-how-it-breaks-away-from-traditional-streams-1dnj)
