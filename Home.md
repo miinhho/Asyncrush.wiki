@@ -1,6 +1,6 @@
 # Asyncrush
 
-![Coverage](https://github.com/user-attachments/assets/b0f654d2-5220-4867-ac7e-d264eb071d84)
+![Coverage](https://github.com/user-attachments/assets/16e33f53-041e-4e72-b4c1-b043bb43742f)
 ![Test Workflow](https://github.com/miinhho/Asyncrush/actions/workflows/test-flow.yml/badge.svg)  
 
 **High Performance Middleware Streams** 🏎️
