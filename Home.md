@@ -1,7 +1,8 @@
 # Asyncrush
 
-![Coverage](https://github.com/user-attachments/assets/16e33f53-041e-4e72-b4c1-b043bb43742f)
+![Coverage](https://github.com/user-attachments/assets/d454bcc8-da00-4c5c-9e9b-b2925c4e8e4e)
 ![Test Workflow](https://github.com/miinhho/Asyncrush/actions/workflows/test-flow.yml/badge.svg)  
+
 
 **High Performance Middleware Streams** 🏎️
 
@@ -17,7 +18,7 @@ Asyncrush is a **high-performance stream processing library** that leverages the
 - **Built-in Error Handling & Backoff**: Automatic error handling and backoff strategies allow for stable and resilient stream processing, even in the face of network or data failures.
 
 > [!Note]   
-> Unpacked + Full feature code size : **34.1 kB**  
+> Unpacked + Full feature code size : **36.0 kB**  
 
 <br>
 
@@ -31,7 +32,6 @@ yarn add asyncrush
 ```bash
 pnpm add asyncrush
 ```
-
 
 <br>
 
@@ -58,14 +58,14 @@ stream.use(
 ## ⏱️ Benchmark
 
 (1,000,000,000 events vs RxJS)
-| Transforms | ops/sec      | How much faster|
-|------------|--------------|----------------|
-| 100        | 4,549,029    | **+80%**       |
-| 50         | 8,041,039    | **+40%**       |
-| 20         | 27,055,086   | **+54%**       |
-| 10         | 43,926,787   | **+27%**       |
-| 5          | 85,472,016   | **+25%**       |
-| 2          | 167,830,565  | **+15%**       |
+| Transforms | ops/sec      | How much faster             |
+|------------|--------------|-----------------------------|
+| 500        | 842,264      | **+97%** ( > 427,199)       |
+| 100        | 4,003,148    | **+67%** ( > 2,399,334)     |
+| 50         | 9,247,420    | **+65%** ( > 5,598,080)     |
+| 20         | 25,015,393   | **+52%** ( > 16,480,655)    |
+| 10         | 45,197,591   | **+35%** ( > 33,504,634)    |
+| 5          | 68,988,635   | **+3%** ( > 67,257,982)     |
 
 Tested with randomly selected operators/middleware processes,
 processing 1,000,000 batches from a total of 1 billion events,
