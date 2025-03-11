@@ -1,3 +1,159 @@
+# Core
+
+## RushStream
+
+### constructor
+```typescript
+producer: ((observer: RushObserver<T>) => void) | ((observer:RushObserver<T>) => () => void),
+options: RushOptions<T>
+```
+- If producer returns `() => void`, that function is clean up function that called when stream ended.  
+
+<br>
+
+### pause
+Pauses the stream, buffering events if enabled.  
+
+```typescript
+pause(): this
+```
+
+<br>
+
+### resume
+Resumes the stream, flushing buffered events.  
+
+```typescript
+resume(): this
+```
+
+<br>
+
+### listen
+Add a listener to the stream.  
+
+```typescript
+listen(observer: RushObserveStream<T>): this
+```
+- Must use only once per stream.  
+
+<br>
+
+### subscribe
+Subscribes a multicast subscriber to the stream.  
+
+```typescript
+subscribe(...subscribers: RushSubscriber<T>[]): this
+```
+
+<br>
+
+### unsubscribe
+Unsubscribes a multicase subscriber.  
+
+```typescript
+unsubscribe(...subscribers: RushSubscriber<T>[]): this
+```
+
+<br>
+
+### use
+Applies middleware to transform events with retry logic.  
+
+```typescript
+use(
+  ...args: RushMiddleware<T, T>[] | [RushMiddleware<T, T>[], RushUseOption]
+): this
+```
+
+<br>
+
+### unlisten
+Stops the stream and emits an event with options.  
+
+```typescript
+unlisten(option?: 'destroy' | 'complete'): this
+```
+- default option is `complete`.  
+
+<br>
+
+### debounce
+Set the debounce time in ms.  
+
+```typescript
+debounce(ms: number): this
+```
+
+<br>
+
+### throttle
+Set the throttle time in ms.  
+
+```typescript
+throttle(ms: number): this
+```
+
+<br>
+
+### getBackpressureController
+Gets the underlying backpressure controller.  
+
+```typescript
+getBackpressureController(): BackpressureController<T> | undefined
+```
+
+<br>
+
+### getEventCleanup
+Gets the underlying event cleanup manager.  
+
+```typescript
+getEventCleanup: ReturnType<typeof createEventCleanup> | undefined
+```
+
+<br>
+
+### setBackpressureMode
+Sets the backpressure mode dynamically.  
+
+```typescript
+setBackpressureMode(mode: BackpressureMode): this
+```
+
+<br>
+
+### setBackpressureWatermarks
+Adjusts the backpressure watermark levels.  
+
+```typescript
+setBackpressureWatermarks(highWatermark: number, lowWatermark: number): this
+```
+
+<br>
+
+### addDOMListener
+Registers a DOM event listener with automatic cleanup.  
+
+```typescript
+addDOMListener(
+  target: EventTarget, eventName: string, listener: EventListener, options?: AddEventListenerOptions
+): () => void
+```
+
+<br>
+
+### addEmitterListener
+Registers an EventEmitter listener with automatic cleanup.  
+
+```typescript
+addEmitterListener(
+  emitter: { on: Function; off: Function }, eventName: string, listener: Function
+): () => void
+```
+
+<br><br><br>
+
 # Types
 
 ## RushOptions
