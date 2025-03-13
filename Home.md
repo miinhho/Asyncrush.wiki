@@ -1,6 +1,9 @@
 # Asyncrush
 
-![Test Workflow](https://github.com/miinhho/Asyncrush/actions/workflows/test-flow.yml/badge.svg)  
+[![Coverage Status](https://coveralls.io/repos/github/miinhho/Asyncrush/badge.svg?branch=main)](https://coveralls.io/github/miinhho/Asyncrush?branch=main)
+![Test Workflow](https://github.com/miinhho/Asyncrush/actions/workflows/test-flow.yml/badge.svg)
+[![npm version](https://badge.fury.io/js/asyncrush.svg?v=3.0.0)](https://www.npmjs.com/package/asyncrush)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
 **High Performance Middleware Streams** 🏎️
@@ -10,13 +13,13 @@ Asyncrush is a **high-performance stream processing library** that leverages the
 <br>
 
 ## ⚡ Key Features
-- **Blazing Fast Performance**: Achieves up to **+65%** faster performance compared to traditional stream libraries.
+- **Blazing Fast Performance**: Achieves up to **+89%** faster performance compared to traditional stream libraries.
 - **Middleware-based Stream Control**: Process streams with middleware instead of operators, allowing for dynamic error handling, custom retry policies, and advanced state management.
 - **Memory Efficiency**: Minimized object creation and small code size lead to significant reductions in memory consumption.
 - **Developer-Friendly API**: The pure function-based API ensures that the library is easy to understand, use, and maintain.
 - **Built-in Error Handling & Backoff**: Automatic error handling and backoff strategies allow for stable and resilient stream processing, even in the face of network or data failures.  
 
-> Unpacked + Full feature code size : **128.5 kB**  
+> Unpacked + Full feature code size : **111.5 kB**  
 
 <br>
 
@@ -29,6 +32,9 @@ yarn add asyncrush
 ```
 ```bash
 pnpm add asyncrush
+```
+```bash
+bun install asyncrush
 ```
 
 <br>
@@ -55,6 +61,19 @@ stream.use(
 
 ## ⏱️ Benchmark
 
+(10,000,000 events vs RxJS)
+| Transforms | ops/sec      | How much faster            |
+|------------|--------------|----------------------------|
+| 200        | 612,033      | **+49%** ( > 409,546)      |
+| 150        | 818,150      | **+52%** ( > 538,197)      |
+| 100        | 1,205,331    | **+89%** ( > 636,078)      |
+| 50         | 2,335,202    | **+60%** ( > 1,463,261)    |
+| 25         | 4,535,603    | **+28%** ( > 3,547,165)    |
+| 10         | 12,049,110   | **+32%** ( > 9,138,667)    |
+| 5          | 20,226,773   | **+16%** ( > 17,410,811)   |
+
+<br>
+
 (1,000,000,000 events vs RxJS)
 | Transforms | ops/sec      | How much faster             |
 |------------|--------------|-----------------------------|
@@ -67,7 +86,7 @@ stream.use(
 | 5          | 76,309,147   | **+14%** ( > 66,908,963)    |
 
 Tested with randomly selected operators/middleware processes,
-processing 1,000,000 batches from a total of 1 billion events,
+processing 1,000,000 batches from a total of 1 billion events, 10 million events
 with operator selection based on `Math.random` values.
 
 For reference, running the same operators/middleware repeatedly
